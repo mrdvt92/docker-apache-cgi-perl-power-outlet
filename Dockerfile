@@ -7,7 +7,7 @@ RUN yum -y install https://linux.davisnetworks.com/el9/updates/mrdvt92-release-8
 RUN yum -y update
 
 RUN yum -y install httpd
-RUN yum -y install perl-Power-Outlet-application-cgi #v0.50-9
+RUN yum -y install perl-Power-Outlet-application-cgi #v0.52
 
 COPY ./power-outlet.ini /etc/
 COPY ./index.html /var/www/html/
