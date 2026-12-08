@@ -1,13 +1,10 @@
 FROM almalinux:9
 
 RUN echo "Install from repos"
-RUN yum -y install epel-release
+RUN yum -y install epel-release && yum clean all
 RUN /usr/bin/crb enable
-RUN yum -y install https://linux.davisnetworks.com/el9/updates/mrdvt92-release-8-3.el9.mrdvt92.noarch.rpm
-RUN yum -y update
-
-RUN yum -y install httpd
-RUN yum -y install perl-Power-Outlet-application-cgi #v0.52
+RUN yum -y install https://linux.davisnetworks.com/el9/updates/mrdvt92-release-8-3.el9.mrdvt92.noarch.rpm && yum clean all
+RUN yum -y install httpd perl-Power-Outlet-application-cgi && yum clean all
 
 COPY ./power-outlet.ini /etc/
 COPY ./index.html /var/www/html/
