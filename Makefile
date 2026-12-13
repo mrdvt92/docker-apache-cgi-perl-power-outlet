@@ -4,7 +4,7 @@ PORT=5028
 
 all:
 
-build:	Dockerfile index.html  power-outlet.ini
+build:	Dockerfile power-outlet.ini ServerName.conf
 	docker build --rm --tag=$(IMAGE_NAME) .
 
 rebuild: build rm run
@@ -14,7 +14,7 @@ run_no_mount:
 	docker run --detach --restart=unless-stopped --name $(CONTAINER_NAME) --publish $(PORT):80 $(IMAGE_NAME)
 
 run:
-	docker run --detach --restart=unless-stopped --name $(CONTAINER_NAME) --publish $(PORT):80 -v /etc/power-outlet.ini:/etc/power-outlet.ini $(IMAGE_NAME)
+	docker run --detach --restart=unless-stopped --name $(CONTAINER_NAME) --publish $(PORT):80 -v /etc/power-outlet.ini:/etc/power-outlet.ini:ro $(IMAGE_NAME)
 
 stop:
 	docker stop $(CONTAINER_NAME)
